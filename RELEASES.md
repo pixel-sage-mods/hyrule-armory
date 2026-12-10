@@ -13,6 +13,10 @@ Published on GameBanana: https://gamebanana.com/mods/740938 (the authoritative d
 | Lichii | v1.1,li | Required (Lichii) | [`hyrule_armory_sync_v11.zip`](https://gamebanana.com/dl/1897984) | 7137 | `a4824e66958f7212208aabd8f3a20be670208dba9e4a366fe8e4d81bf91cdcad` |
 | Longshot (HSML) | v1.1,re | Required (Recomp) | [`hyrule_armory_sync_v11_hsml__9a75a.zip`](https://gamebanana.com/dl/1899435) | 37239 | `d532f595384d66d0914fc9ef5eb5729d91f172609031da2d9ad9b5c43f6be61a` |
 
+Version 1.2 (not yet published): Hyrule Armory and Hyrule Armory Sync add a native Linux `.so` beside the Windows DLL in each HSML package, built and packaged by CI (`.github/workflows/build.yml`); the table above lists the files once they are on GameBanana.
+
+Version 1.3 (not yet published): both mods move to 1.3; Hyrule Armory is unchanged. Hyrule Armory Sync's hold-L equipment drawer is fixed: the Unequip tiles read the game's own "Unequip" with no icon, the swords follow the Equipment screen's order, the drawer opens on the row you last moved to, on the worn item in it, Y does nothing in the drawer (it threw the cursor to the sword Unequip tile), the drawer uses the game's tile spacing with the scroll arrows in the gaps beside the cursor, moving the cursor plays the game's cursor sound, the "Sort" prompt is hidden, the "Select" prompt shows the right stick, and there is no scroll bar (see `KNOWN_ISSUES.md` for the limits).
+
 Source correspondence and reproducibility: see `docs/SOURCE_STATUS.md`.
 
 ## GitHub preservation releases
