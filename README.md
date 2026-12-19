@@ -13,7 +13,7 @@ compatibility, regular pull-request review, or ongoing support for upstream upda
 
 > **Released.** Downloads: https://gamebanana.com/mods/740938 · Source · License: MIT + GPL-3.0-or-later parts (see `NOTICE.md`).
 
-**Hyrule Armory** shows Link's equipped sword and shield in HUD frames beside the Item button (Nintendo, PlayStation or Xbox button art). **Hyrule Armory Sync** adds the hold-L equipment drawer (swords row, shields row). Two components in one repository; the GameBanana page lists Sync as *required* with Armory.
+**Hyrule Armory** shows Link's equipped sword and shield in HUD frames beside the Item button (Nintendo, PlayStation or Xbox button art), at their 3D models' proportions, the swords turned along the tile's diagonal. **Hyrule Armory Sync** adds the hold-L equipment drawer (swords row, shields row, and as adult Link a third row of the adult tunics you own; the gear follows the Equipment screen's order, and rows with nothing owned are not shown). In the HSML edition, version 1.4: the D-pad and the sticks move the cursor, and holding a direction repeats. A puts the item under the cursor on at once, or takes a worn sword or shield off, with the item's own Equipment-menu sound and the tile's choose animation; the A prompt reads Equip or Unequip (nothing on the worn tunic, which cannot be taken off). There are no Unequip tiles. Releasing L without having pressed A puts the tile under the cursor on; after A it only closes the drawer. The drawer always closes with the single close sound, and the top-right sword and shield slots bounce after it when they changed. It opens on the last item you put on (per age), else on the sword row (adult) or the shield row (child). Shields are centred in their tiles and in the top-right slot. Y does nothing in it (no sound, no redraw, the cursor stays; the R item drawer sorts with Y as in the game). The Lichii edition is not changed. Known limits are in `KNOWN_ISSUES.md`. Two components in one repository; the GameBanana page lists Sync as *required* with Armory.
 
 ## Platforms
 | Platform | Implementation | Release status |
@@ -21,7 +21,8 @@ compatibility, regular pull-request review, or ongoing support for upstream upda
 | Lichii (Switch 2 emulator, build 177) | AArch64 `subsdk` module + IPS32 patch (`lichii/`) | existing release; reduced maintenance |
 | Longshot (PC recompilation) via the HSML loader | Windows DLL loaded by HSML (`hsml/`) | existing release; reduced maintenance |
 | Hookshot | same HSML DLL (played during development) | no |
-| Triforce, ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
+| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.4, not yet published |
+| ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
 
 ## Repository layout
 ```
@@ -44,8 +45,8 @@ Credit: please mention "Based on … by PixelSage" and link the GameBanana page 
 |---|---|---|
 | Python | 3.13 (3.10+ works) | `pip install keystone-engine==0.9.2 unicorn zstandard Pillow` (`lichii/requirements.txt`) |
 | llvm-mingw (clang + LLD) | 23.1.5 (the one Longshot 3.0.0's launcher installs) | other versions build working but not byte-identical binaries |
-| Windows PowerShell | 5.1 | HSML build scripts |
-| HSML | 1.3.0 / 2.0.0 | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
+| Windows PowerShell or PowerShell 7 | 5.1 / 7 (7 required on Linux) | HSML build scripts |
+| HSML | 1.3.0 / 2.0.0 (Windows); 2.1+ (Linux) | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
 
 **Game-derived inputs you must provide yourself (never included, never commit them):** from your own legally obtained dump of
 *The Legend of Zelda: Ocarina of Time* (Switch 2, title 0400486024DEC000, update v131072, main Build ID E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348):
